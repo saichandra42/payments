@@ -10,6 +10,7 @@ services:
       - "5432:5432"
     volumes:
       - ./pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
       # Over TCP: while its init scripts run, Postgres only listens on its
       # socket, so a check through the socket says ready too early.
