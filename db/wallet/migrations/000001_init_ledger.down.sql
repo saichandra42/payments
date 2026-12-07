@@ -1,0 +1,6 @@
+BEGIN;
+
+DROP TYPE IF EXISTS entry_direction;
+DROP TABLE IF EXISTS accounts;
+
+COMMIT;
