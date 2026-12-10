@@ -5,6 +5,7 @@ Github repo of the source - https://github.com/dev-marker/payments
 ### DB Migrations
 
 ```
+export LOCALDBSTRING="postgresql://paymentsuser:postgres@localhost:5432/payments"
 export RDSHOST=""
 
 export PGPASSWORD=$(aws rds generate-db-auth-token \
@@ -16,4 +17,11 @@ export PGPASSWORD=$(aws rds generate-db-auth-token \
 migrate -path db/wallet/migrations \
   -database "postgres://postgres@${RDSHOST}:5432/postgres?sslmode=require" \
   up
+
+migrate -path db/wallet/migrations -database "${DBSTRING}?sslmode=disable" up  
 ````
+
+#### Create new migrations using -
+```
+migrate create -ext sql -dir db/wallet/migrations -seq init_ledger_2
+```

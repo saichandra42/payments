@@ -3,9 +3,9 @@ services:
     image: postgres:17-alpine
     container_name: payments-postgres
     environment:
-      POSTGRES_USER: postgres
+      POSTGRES_USER: paymentsuser
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: postgres
+      POSTGRES_DB: payments
     ports:
       - "5432:5432"
     volumes:
@@ -14,7 +14,7 @@ services:
     healthcheck:
       # Over TCP: while its init scripts run, Postgres only listens on its
       # socket, so a check through the socket says ready too early.
-      test: ["CMD-SHELL", "pg_isready -U payments -h 127.0.0.1"]
+      test: ["CMD-SHELL", "pg_isready -h localhost -U paymentsuser -d payments -p 5432"]
       interval: 5s
       timeout: 3s
       retries: 10
