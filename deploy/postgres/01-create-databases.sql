@@ -1,4 +1,4 @@
--- Only run onece, when the database is first created. This is a good place to create
+-- Only run once, when the database is first created. This is a good place to create
 -- databases, users, and extensions that you want to be available in all environments.
 
 CREATE DATABASE wallet;

@@ -1,5 +1,6 @@
 ## Payments implementation
 
+Course URL - https://www.fiston.dev/learn/build-a-production-grade-payments-backend-in-go/type-safe-sql-with-sqlc-pgx
 Github repo of the source - https://github.com/dev-marker/payments
 
 ### DB Migrations
